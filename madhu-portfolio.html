@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Madhu — Full Stack & Insurance Platform Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0e17;
+    --surface:#0f1524;
+    --surface-2:#141b2e;
+    --line:#232c44;
+    --text:#e7ecf7;
+    --muted:#8a94b3;
+    --indigo:#6f7bff;
+    --cyan:#36e1d4;
+    --amber:#ffb454;
+    --mono:'JetBrains Mono', monospace;
+    --display:'Space Grotesk', sans-serif;
+    --body:'Inter', sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--body);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:'';
+    position:fixed; inset:0;
+    background:
+      radial-gradient(ellipse 800px 500px at 15% -10%, rgba(111,123,255,0.18), transparent 60%),
+      radial-gradient(ellipse 700px 500px at 90% 20%, rgba(54,225,212,0.10), transparent 60%);
+    pointer-events:none; z-index:0;
+  }
+  a{color:var(--cyan); text-decoration:none;}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 28px; position:relative; z-index:1;}
+
+  /* NAV */
+  nav{
+    position:sticky; top:0; z-index:50;
+    backdrop-filter:blur(10px);
+    background:rgba(10,14,23,0.7);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex; align-items:center; justify-content:space-between; height:64px;}
+  .logo{font-family:var(--mono); font-weight:600; font-size:1.05rem; letter-spacing:0.02em;}
+  .logo span{color:var(--cyan);}
+  nav ul{display:flex; gap:28px; list-style:none;}
+  nav ul a{font-family:var(--mono); font-size:0.82rem; color:var(--muted); letter-spacing:0.04em; transition:color .2s;}
+  nav ul a:hover{color:var(--text);}
+  @media (max-width:720px){ nav ul{display:none;} }
+
+  /* HERO */
+  .hero{
+    padding:96px 0 80px;
+    display:grid; grid-template-columns:1.05fr 0.95fr; gap:56px; align-items:center;
+  }
+  @media (max-width:880px){ .hero{grid-template-columns:1fr; padding:56px 0 60px;} }
+  .eyebrow{
+    font-family:var(--mono); font-size:0.78rem; color:var(--cyan);
+    letter-spacing:0.15em; text-transform:uppercase; margin-bottom:18px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:''; width:28px; height:1px; background:var(--cyan); display:block;}
+  h1{
+    font-family:var(--display); font-weight:700;
+    font-size:clamp(2.4rem, 5.5vw, 4rem); line-height:1.08; letter-spacing:-0.01em;
+    margin-bottom:22px;
+  }
+  h1 .accent{color:var(--indigo);}
+  .hero p.lead{color:var(--muted); font-size:1.05rem; max-width:520px; margin-bottom:32px;}
+  .stack-pills{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:36px;}
+  .pill{
+    font-family:var(--mono); font-size:0.78rem; color:var(--text);
+    background:var(--surface-2); border:1px solid var(--line);
+    padding:7px 14px; border-radius:6px;
+  }
+  .cta-row{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    font-family:var(--mono); font-size:0.85rem; font-weight:500;
+    padding:13px 24px; border-radius:6px; border:1px solid var(--line);
+    transition:all .2s; cursor:pointer; display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn-primary{background:var(--indigo); color:#0a0e17; border-color:var(--indigo);}
+  .btn-primary:hover{background:var(--cyan); border-color:var(--cyan);}
+  .btn-ghost{color:var(--text);}
+  .btn-ghost:hover{border-color:var(--cyan); color:var(--cyan);}
+
+  /* TERMINAL SIGNATURE ELEMENT */
+  .terminal{
+    background:var(--surface); border:1px solid var(--line); border-radius:10px;
+    overflow:hidden; box-shadow:0 30px 60px -30px rgba(0,0,0,0.7);
+  }
+  .terminal-head{
+    display:flex; align-items:center; gap:8px; padding:12px 16px;
+    border-bottom:1px solid var(--line); background:var(--surface-2);
+  }
+  .dot{width:11px; height:11px; border-radius:50%;}
+  .dot.r{background:#ff5f56;} .dot.y{background:#ffbd2e;} .dot.g{background:#27c93f;}
+  .terminal-title{margin-left:10px; font-family:var(--mono); font-size:0.78rem; color:var(--muted);}
+  .terminal-body{
+    padding:22px 22px 26px; font-family:var(--mono); font-size:0.84rem;
+    color:#cdd5ec; min-height:280px;
+  }
+  .terminal-body .ln{display:block; white-space:pre-wrap; opacity:0; animation:fadeIn 0.4s forwards;}
+  .tk-kw{color:var(--indigo);} .tk-fn{color:var(--cyan);} .tk-str{color:#ffd479;}
+  .tk-com{color:var(--muted);} .tk-tag{color:#ff9d8e;}
+  .cursor{display:inline-block; width:8px; height:1em; background:var(--cyan); vertical-align:-2px; animation:blink 1s step-end infinite;}
+  @keyframes blink{50%{opacity:0;}}
+  @keyframes fadeIn{to{opacity:1;}}
+
+  /* SECTION COMMON */
+  section{padding:88px 0; border-top:1px solid var(--line);}
+  .section-head{margin-bottom:48px;}
+  .section-head .eyebrow{margin-bottom:14px;}
+  .section-head h2{font-family:var(--display); font-size:clamp(1.7rem,3.5vw,2.4rem); font-weight:600;}
+  .section-head h2 .accent{color:var(--cyan);}
+  .section-head p{color:var(--muted); max-width:640px; margin-top:14px;}
+
+  /* ABOUT */
+  .about-grid{display:grid; grid-template-columns:1fr 1fr; gap:48px;}
+  @media (max-width:800px){ .about-grid{grid-template-columns:1fr;} }
+  .about-grid p{color:var(--muted); margin-bottom:16px;}
+  .about-grid p strong{color:var(--text); font-weight:600;}
+  .fact-list{list-style:none; display:flex; flex-direction:column; gap:14px;}
+  .fact-list li{
+    display:flex; justify-content:space-between; padding:14px 0;
+    border-bottom:1px solid var(--line); font-size:0.92rem;
+  }
+  .fact-list li span:first-child{color:var(--muted); font-family:var(--mono); font-size:0.8rem; text-transform:uppercase; letter-spacing:0.08em;}
+  .fact-list li span:last-child{text-align:right; max-width:60%;}
+
+  /* STACK / SKILLS */
+  .skills-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:18px;}
+  @media (max-width:880px){ .skills-grid{grid-template-columns:repeat(2,1fr);} }
+  .skill-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:10px;
+    padding:24px 20px; transition:border-color .2s, transform .2s;
+  }
+  .skill-card:hover{border-color:var(--indigo); transform:translateY(-3px);}
+  .skill-card .num{font-family:var(--mono); color:var(--cyan); font-size:0.78rem; margin-bottom:14px; display:block;}
+  .skill-card h3{font-family:var(--display); font-size:1.1rem; margin-bottom:8px;}
+  .skill-card p{color:var(--muted); font-size:0.88rem;}
+
+  /* EXPERIENCE TIMELINE */
+  .timeline{position:relative; padding-left:30px; border-left:1px solid var(--line);}
+  .tl-item{position:relative; padding-bottom:46px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:''; position:absolute; left:-35px; top:4px;
+    width:10px; height:10px; border-radius:50%; background:var(--bg);
+    border:2px solid var(--indigo);
+  }
+  .tl-head{display:flex; flex-wrap:wrap; align-items:baseline; gap:10px; margin-bottom:6px;}
+  .tl-role{font-family:var(--display); font-weight:600; font-size:1.08rem;}
+  .tl-org{color:var(--cyan); font-family:var(--mono); font-size:0.85rem;}
+  .tl-date{margin-left:auto; color:var(--muted); font-family:var(--mono); font-size:0.78rem;}
+  .tl-tags{display:flex; gap:8px; flex-wrap:wrap; margin:10px 0 10px;}
+  .tl-tags span{font-family:var(--mono); font-size:0.72rem; color:var(--muted); border:1px solid var(--line); padding:3px 9px; border-radius:5px;}
+  .tl-item ul{color:var(--muted); padding-left:18px; font-size:0.92rem; display:flex; flex-direction:column; gap:5px;}
+
+  /* CERTS / AWARDS */
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:24px;}
+  @media (max-width:800px){ .grid2{grid-template-columns:1fr;} }
+  .card-list{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:28px;}
+  .card-list h3{font-family:var(--display); font-size:1.05rem; margin-bottom:18px; color:var(--cyan);}
+  .card-list ul{list-style:none; display:flex; flex-direction:column; gap:12px;}
+  .card-list li{display:flex; gap:12px; font-size:0.92rem; color:var(--text);}
+  .card-list li::before{content:'▸'; color:var(--indigo); flex-shrink:0;}
+
+  /* CONTACT */
+  .contact-box{
+    background:linear-gradient(135deg, var(--surface), var(--surface-2));
+    border:1px solid var(--line); border-radius:14px; padding:56px;
+    display:flex; flex-wrap:wrap; gap:32px; align-items:center; justify-content:space-between;
+  }
+  .contact-box h2{font-family:var(--display); font-size:clamp(1.6rem,4vw,2.4rem); font-weight:600; max-width:480px;}
+  .contact-box h2 .accent{color:var(--cyan);}
+  .contact-links{display:flex; flex-direction:column; gap:10px;}
+  .contact-links a{font-family:var(--mono); font-size:0.95rem; color:var(--text); display:flex; align-items:center; gap:10px;}
+  .contact-links a:hover{color:var(--cyan);}
+  .contact-links .label{color:var(--muted); font-size:0.72rem; text-transform:uppercase; letter-spacing:0.1em;}
+
+  footer{padding:32px 0; text-align:center; color:var(--muted); font-family:var(--mono); font-size:0.78rem; border-top:1px solid var(--line);}
+  footer span{color:var(--cyan);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">Madhumitha <span>Selvaraj</span></div>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#stack">Stack</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#credentials">Credentials</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero wrap">
+  <div>
+    <div class="eyebrow">Full Stack Developer · Insurance Platforms</div>
+    <h1>Building digital portals for the <span class="accent">insurance</span> &amp; <span class="accent">enterprise</span> world.</h1>
+    <p class="lead">5+ years engineering Guidewire Digital Portals (Jutro Framework) and modern React / Node applications for global insurers across UK, Canada and Africa.</p>
+    <div class="stack-pills">
+      <span class="pill">React.js</span>
+      <span class="pill">TypeScript</span>
+      <span class="pill">JavaScript (ES6+)</span>
+      <span class="pill">Node.js</span>
+      <span class="pill">Guidewire Jutro</span>
+      <span class="pill">REST APIs</span>
+    </div>
+    <div class="cta-row">
+      <a href="#experience" class="btn btn-primary">View Experience</a>
+      <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+    </div>
+  </div>
+
+  <div class="terminal">
+    <div class="terminal-head">
+      <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+      <div class="terminal-title">developer.tsx</div>
+    </div>
+    <div class="terminal-body">
+<span class="ln" style="animation-delay:.1s"><span class="tk-com">// portfolio/Developer.tsx</span></span>
+<span class="ln" style="animation-delay:.3s"><span class="tk-kw">import</span> { Jutro } <span class="tk-kw">from</span> <span class="tk-str">'@gw/jutro'</span>;</span>
+<span class="ln" style="animation-delay:.5s"><span class="tk-kw">import</span> { Router } <span class="tk-kw">from</span> <span class="tk-str">'express'</span>;</span>
+<span class="ln" style="animation-delay:.7s">&#160;</span>
+<span class="ln" style="animation-delay:.9s"><span class="tk-kw">const</span> <span class="tk-fn">Madhu</span>: Developer = {</span>
+<span class="ln" style="animation-delay:1.1s">  role: <span class="tk-str">'Software Developer'</span>,</span>
+<span class="ln" style="animation-delay:1.3s">  experience: <span class="tk-str">'5+ years'</span>,</span>
+<span class="ln" style="animation-delay:1.5s">  focus: [<span class="tk-str">'ReactJS'</span>, <span class="tk-str">'Node.js'</span>, <span class="tk-str">'TypeScript'</span>],</span>
+<span class="ln" style="animation-delay:1.7s">  platform: <span class="tk-str">'Guidewire Cloud (Jutro)'</span>,</span>
+<span class="ln" style="animation-delay:1.9s">  clients: [<span class="tk-str">'UK'</span>, <span class="tk-str">'Canada'</span>, <span class="tk-str">'Africa'</span>],</span>
+<span class="ln" style="animation-delay:2.1s">};</span>
+<span class="ln" style="animation-delay:2.3s">&#160;</span>
+<span class="ln" style="animation-delay:2.5s"><span class="tk-kw">export default function</span> <span class="tk-fn">App</span>() {</span>
+<span class="ln" style="animation-delay:2.7s">  <span class="tk-kw">return</span> <span class="tk-tag">&lt;Portfolio</span> dev={Madhu} <span class="tk-tag">/&gt;</span>;<span class="cursor"></span></span>
+<span class="ln" style="animation-delay:2.9s">}</span>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">About</div>
+      <h2>Five years deep in <span class="accent">cloud insurance UI</span> engineering.</h2>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p>I'm a software developer with <strong>5+ years of experience</strong> building Digital Insurance Platforms and cloud-based applications. I specialize in <strong>ReactJS, JavaScript, TypeScript, HTML5, and CSS3</strong>, with deep expertise in the <strong>Guidewire Digital Portal (Jutro Framework)</strong>.</p>
+        <p>I design, develop, and integrate Guidewire Cloud applications with third-party APIs — including <strong>Weathernet, Medallia, and Google Maps</strong> — and have a strong background in <strong>Jutro Digital Platform (Mammoth certified)</strong> within distributed agile teams.</p>
+        <p>Beyond enterprise insurance work, I build and ship full-stack <strong>React + Node.js</strong> applications, explore AI-assisted developer tooling, and share what I learn through my YouTube channel.</p>
+      </div>
+      <ul class="fact-list">
+        <li><span>Core Stack</span><span>React.js, TypeScript, JS (ES6+), Node.js</span></li>
+        <li><span>Platform</span><span>Guidewire Cloud — Jutro Framework</span></li>
+        <li><span>Clients</span><span>Leading insurers across UK, Canada &amp; Africa</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Stack</div>
+      <h2>What I build <span class="accent">with</span>.</h2>
+      <p>A toolkit shaped by enterprise insurance platforms and modern full-stack development.</p>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <span class="num">01</span>
+        <h3>React.js</h3>
+        <p>Component-driven UIs, hooks, responsive layouts and reusable design systems.</p>
+      </div>
+      <div class="skill-card">
+        <span class="num">02</span>
+        <h3>TypeScript</h3>
+        <p>Type-safe components and API contracts for large, maintainable codebases.</p>
+      </div>
+      <div class="skill-card">
+        <span class="num">03</span>
+        <h3>JavaScript (ES6+)</h3>
+        <p>Modern JS across the stack — from UI logic to API integrations.</p>
+      </div>
+      <div class="skill-card">
+        <span class="num">04</span>
+        <h3>Node.js</h3>
+        <p>Express-based APIs, service integrations and backend workflows.</p>
+      </div>
+      <div class="skill-card">
+        <span class="num">05</span>
+        <h3>Guidewire Jutro</h3>
+        <p>Custom components and digital portals on Guidewire's React framework.</p>
+      </div>
+      <div class="skill-card">
+        <span class="num">06</span>
+        <h3>HTML5 &amp; CSS3</h3>
+        <p>Pixel-accurate, responsive, accessible front-end implementation.</p>
+      </div>
+      <div class="skill-card">
+        <span class="num">07</span>
+        <h3>API Integration</h3>
+        <p>Weathernet, Medallia, Google Maps, Edge Services API and REST endpoints.</p>
+      </div>
+      <div class="skill-card">
+        <span class="num">08</span>
+        <h3>Agile &amp; Scrum</h3>
+        <p>Distributed teams, daily standups, and cross-geography collaboration.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Experience</div>
+      <h2>Where I've <span class="accent">shipped</span>.</h2>
+    </div>
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-head">
+          <span class="tl-role">Full Stack Developer</span>
+          <span class="tl-org">AryaEnergy</span>
+          <span class="tl-date">2026 — Present</span>
+        </div>
+        <div class="tl-tags"><span>React</span><span>Vite</span><span>Node.js / Express</span><span>MongoDB Atlas</span><span>Google Calendar API</span></div>
+        <ul>
+          <li>Built and deployed a full-stack booking platform for a green energy consulting firm — React/Vite frontend on Vercel, Node.js/Express backend on Render.</li>
+          <li>Integrated Google Calendar API for scheduling, with reschedule/cancel flows and Google Meet link generation.</li>
+          <li>Implemented Google OAuth, branded HTML email confirmations, and a gallery component.</li>
+          <li>Resolved OAuth consent screen and verification requirements, custom domain email setup, and DNS configuration.</li>
+        </ul>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-head">
+          <span class="tl-role">GW CC Configuration Developer</span>
+          <span class="tl-org">UK Insurance Client</span>
+          <span class="tl-date">Nov 2024 — Present</span>
+        </div>
+        <div class="tl-tags"><span>ClaimCenter</span><span>LasLenas</span><span>Weathernet API</span></div>
+        <ul>
+          <li>Contributed to the Guidewire upgrade project, adhering to cloud coding standards.</li>
+          <li>Configured ClaimCenter (LasLenas) by implementing user stories.</li>
+          <li>Integrated the Weathernet API, mapping and storing data into ClaimCenter.</li>
+          <li>Established an endpoint integration for ContentGuru and performed defect analysis, fixes and promotions.</li>
+        </ul>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-head">
+          <span class="tl-role">GW Portal Developer</span>
+          <span class="tl-org">Canada Insurance Client</span>
+          <span class="tl-date">Nov 2023 — Nov 2024</span>
+        </div>
+        <div class="tl-tags"><span>ReactJS</span><span>Jutro</span><span>Edge Services API</span><span>Google Maps</span><span>Medallia</span></div>
+        <ul>
+          <li>Built front-end digital capabilities communicating with Guidewire Core through the Edge Services API.</li>
+          <li>Implemented and extended UI components using the Jutro framework, including custom components.</li>
+          <li>Integrated Google Maps for ratings and Medallia for customer feedback.</li>
+          <li>Worked on locale and custom language support, and used codeless, metadata-driven forms.</li>
+          <li>Enforced coding standards across the team using ESLint.</li>
+        </ul>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-head">
+          <span class="tl-role">UI / Front-End Developer</span>
+          <span class="tl-org">Africa Insurance Client — Smart Quote</span>
+          <span class="tl-date">Mar 2022 — Nov 2022</span>
+        </div>
+        <div class="tl-tags"><span>ReactJS</span><span>Cortina</span></div>
+        <ul>
+          <li>Studied functional documents to understand client requirements and ran KT sessions for the team.</li>
+          <li>Identified UI requirements and validated front-end readiness for business function testing.</li>
+          <li>Coordinated with backend and QA teams for timely delivery, and reviewed code with improvement suggestions.</li>
+          <li>Provided daily status updates to onsite coordinators and weekly reports to the client.</li>
+        </ul>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-head">
+          <span class="tl-role">UI / Front-End Developer</span>
+          <span class="tl-org">Socotra Framework Development</span>
+          <span class="tl-date">Nov 2021 — Mar 2022</span>
+        </div>
+        <div class="tl-tags"><span>ReactJS</span><span>Socotra Library</span></div>
+        <ul>
+          <li>Implemented responsive design support and theming for the portal.</li>
+          <li>Built mandatory field validations and reusable components (Button, ButtonLink) in React.</li>
+          <li>Implemented UI components using the Socotra Library and supported development planning.</li>
+        </ul>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-head">
+          <span class="tl-role">UI / Front-End Developer</span>
+          <span class="tl-org">Producer Engage Portal</span>
+          <span class="tl-date">Feb 2021 — Nov 2021</span>
+        </div>
+        <div class="tl-tags"><span>ReactJS</span><span>Jutro 4.1</span><span>jsPDF</span></div>
+        <ul>
+          <li>Analyzed the existing AngularJS version of the digital portal ahead of migration.</li>
+          <li>Built quote and policy generation flows, implementing and extending Jutro 4.1 components.</li>
+          <li>Developed the portal in React with Web API calls and generated PDFs using the jsPDF library.</li>
+          <li>Used codeless, metadata-driven forms and ESLint for code quality.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="credentials">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Credentials</div>
+      <h2>Certifications &amp; <span class="accent">awards</span>.</h2>
+    </div>
+    <div class="grid2">
+      <div class="card-list">
+        <h3>Certifications</h3>
+        <ul>
+          <li>Guidewire Certified — Digital Portal / Jutro Framework</li>
+          <li>Jutro Digital Platform — Mammoth Certified</li>
+          <li>Microsoft Certifications (Web &amp; Cloud Development)</li>
+          <li>Guidewire Cloud Platform fundamentals</li>
+        </ul>
+      </div>
+      <div class="card-list">
+        <h3>Awards</h3>
+        <ul>
+          <li>On the Spot (Team) Award</li>
+          <li>Star of the Month Award</li>
+          <li>Special Initiative Award</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-box">
+      <h2>Let's build your next <span class="accent">digital portal</span>.</h2>
+      <div class="contact-links">
+        <a href="mailto:madhumithaselvarajbeeee@gmail.com"><span class="label">Email →</span> madhumithaselvarajbeeee@gmail.com</a>
+        <a href="tel:+918610157236"><span class="label">Phone →</span> +91 86101 57236</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Madhu · Built with <span>React-inspired</span> design, ReactJS &amp; Node.js
+</footer>
+
+</body>
+</html>
